@@ -1,0 +1,487 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Forward and inverse mathematics - Perceptual Grade Technical Report</title>
+
+
+        <!-- Custom HTML head -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css" integrity="sha384-3rdsX6e5mueWyoweR9NIVmtEsUkokpBT/0ALqKKIBMr9j4qhHkaIkAcGgsE6uVlp" crossorigin="anonymous">
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js" integrity="sha384-QFFtAGzvvj+bfgCGxXJlNZZR1nXEZgvG8tDLCCY1F19xl20WlfTYgguB4VcNdxYk" crossorigin="anonymous"></script>
+
+        <meta name="description" content="English technical report on the current Perceptual Grade reference and project development.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/fonts-6a07186e.css">
+        <link rel="stylesheet" href="../theme/grade-dda453c0.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-5dc3c02c.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-b7ca00fb.js"></script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/pontano-sans@5.3.0/files/pontano-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 256x256" href="../../../favicon.ico?v=d3809710a7bd">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../apple-touch-icon.png?v=dd75e1757261">
+<link rel="manifest" href="../../../site.webmanifest">
+</head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu"><li role="none"><button role="menuitem" class="grade-auto" id="grade-theme-auto">Auto</button></li>
+                            
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            
+                            
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Dark</button></li>
+                            
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title"><a href="../index.html"><img class="brand-icon" src="../../../assets/icons/perceptual-grade-32-transparent.png" srcset="../../../assets/icons/perceptual-grade-64-transparent.png 2x" alt="" width="32" height="32"><span>Perceptual Grade Technical Report</span></a></h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rei277hz/chromaticity" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+<nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="forward-and-inverse-math"><a class="header" href="#forward-and-inverse-math">Forward and inverse math</a></h1>
+<p>This chapter specifies the current Perceptual Grade model and the adapter
+contracts used by its products. The analytic reference in
+<code>libraries/perceptual-grade-reference</code> is the authority for appearance-space
+operations. Blender and Resolve adapt that model to different execution and
+export boundaries, so their complete transforms are not interchangeable.</p>
+<p>The equations below describe real-valued operations. Product kernels evaluate
+them in finite precision and may use bounded numerical solvers. An inverse
+claim always names the map and domain it covers.</p>
+<h2 id="model-overview"><a class="header" href="#model-overview">Model overview</a></h2>
+<p>For an RGB input (x), a reference forward grade has this structure:</p>
+<div class="grade-equation" data-tex="x &#92;xrightarrow{&#92;text{Linear}} x_1
+&#92;xrightarrow{&#92;text{appearance encode}} (J_A,a,b,E)
+&#92;xrightarrow{&#92;text{Tone and chroma}} q_2
+&#92;xrightarrow{&#92;text{Color and Warp}} q_3
+&#92;xrightarrow{&#92;text{H--K repair}} q_g
+&#92;xrightarrow{&#92;text{decode and export}} y."></div>
+
+<p>The selected settings use either the integrated Tone/Chroma map or the
+separate Tone and J/C controls. They are alternative control contracts. Warp
+and Adaptance follow either configuration. The reference API selects the
+integrated map by default. The detailed <a href="../theory/tone.html">Tone</a>,
+<a href="../theory/color.html">Color</a>, <a href="../theory/hk-guard.html">H–K repair</a>, and
+<a href="../../../manual/en/guide/inverse-stack.html">Grade Stack</a> chapters cover their respective user
+controls and runtime behavior.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Product path</th><th>Forward operations</th><th>Inverse contract</th></tr>
+</thead>
+<tbody>
+<tr><td>Analytic reference <code>Model</code></td><td>Linear, appearance encoding, selected Tone/Chroma path, Color/Warp, H–K repair, decode, and reference RGB boundary handling</td><td>Full RGB inverse searches and forward-validates candidates. The integrated Tone/Chroma sub-map has a separate uniqueness proof.</td></tr>
+<tr><td>Blender Grade Stack</td><td>Ordered Grade entries in fixed AP1-D65 coordinates, then one sampled Stack LUT and the scene boundary</td><td>Per-entry inverse uses a bounded GPU solve where needed. The LUT records approximation residuals for affected vertices.</td></tr>
+<tr><td>Resolve DCTL chain</td><td>Linear, XYZ input, Tone, Color J/C, Warp, then XYZ output with H–K repair</td><td>Color J/C and Warp expose local Direction controls. There is no single full-grade inverse node.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="coordinates-and-carried-state"><a class="header" href="#coordinates-and-carried-state">Coordinates and carried state</a></h2>
+<p>The appearance chart is represented by</p>
+<div class="grade-equation" data-tex="q=(H,a,b),&#92;qquad C=&#92;sqrt{a^2+b^2},&#92;qquad
+E=J_A&#92;lvert J_A&#92;rvert."></div>
+
+<p>Here (J_A) is the achromatic lightness and (H=J_{\mathrm{HK}}) includes
+the chroma contribution. (E) is carried separately because recovering it
+from rounded (H) and (C) can lose small signed values. With</p>
+<div class="grade-equation" data-tex="B=&#92;sqrt{66C},&#92;qquad M=&#92;sqrt{J_A^2+66C},"></div>
+
+<p>the signed H–K coordinate is</p>
+<div class="grade-equation" data-tex="H=&#92;begin{cases}
+M,&amp;J_A&#92;ge0,&#92;&#92;
+2B-M,&amp;J_A&lt;0.
+&#92;end{cases}"></div>
+
+<p>Tone and tonal selection use (M), not the reflected negative-side (H).
+Chroma changes scale ((a,b)) along its current direction. The signed
+appearance state retains both (J_A) and (E) across operations that need
+them.</p>
+<h2 id="linear-and-appearance-encoding"><a class="header" href="#linear-and-appearance-encoding">Linear and appearance encoding</a></h2>
+<p>Let (P) convert the selected scene-linear RGB space to XYZ, (W_s) be the
+source white, (W_d) the Grade white, and (A) the CAT16 matrix. The white
+adaptation is</p>
+<div class="grade-equation" data-tex="M_{&#92;mathrm{CAT}}=A^{-1}
+&#92;operatorname{diag}&#92;!&#92;left(&#92;frac{AW_d}{AW_s}&#92;right)A."></div>
+
+<p>Directional balance, spread, and heading form a white-preserving matrix
+<span data-tex="M_{&#92;mathrm{dir}}"></span>. Exposure (e), in stops, completes Stage 1:</p>
+<div class="grade-equation" data-tex="M_1=2^e M_{&#92;mathrm{dir}}M_{&#92;mathrm{CAT}},&#92;qquad
+X_1=M_1 P x."></div>
+
+<p>The complete reference currently fixes the Grade white to D65 and its viewing
+reference to 203 nits. Its linear settings may supply a complete XYZ matrix
+instead of the control-derived matrix. See <a href="../theory/linear.html">Linear</a> for
+the directional basis and the product-specific scene-space adapters.</p>
+<p>For appearance encoding, normalize CAT16 cone responses by the destination
+white. For a normalized cone value (n_i), the signed response is</p>
+<div class="grade-equation" data-tex="p_i=(F_L&#92;lvert n_i&#92;rvert)^{0.42},&#92;qquad
+r_i=&#92;operatorname{sgn}(n_i)&#92;frac{400p_i}{27.13+p_i}."></div>
+
+<p>The achromatic response (A_c=2r_R+r_G+0.05r_B) yields</p>
+<div class="grade-equation" data-tex="J_A=100&#92;operatorname{sgn}(A_c)
+&#92;left&#92;lvert&#92;frac{A_c}{A_w}&#92;right&#92;rvert^&#92;gamma."></div>
+
+<p>The opponent rows convert ((r_R,r_G,r_B)) to a preliminary pair
+<span data-tex="(a_o,b_o)"></span>. modCAM16’s hue eccentricity factor <span data-tex="&#92;epsilon(&#92;theta)"></span>
+then sets the chart radius and direction:</p>
+<div class="grade-equation" data-tex="(a,b)=&#92;frac{1204&#92;epsilon(&#92;theta)}{A_w}(a_o,b_o)."></div>
+
+<p>Exact neutrals use (a=b=0). The encoder also handles the response pole with
+retained response margins. The <a href="../theory/color.html">Color theory chapter</a>
+defines those eccentricity and opponent terms in full.</p>
+<h2 id="integrated-tone-and-chroma"><a class="header" href="#integrated-tone-and-chroma">Integrated Tone and Chroma</a></h2>
+<p>The reference’s default 2–3A map first shapes chroma at the incoming (J_A),
+then remaps the H–K magnitude while preserving hue and saturation. Let</p>
+<div class="grade-equation" data-tex="B_C=&#92;frac{35}{75}&#92;lvert J_A&#92;rvert,&#92;qquad
+R(C;L,H,k)=C&#92;frac{Lk+HC}{k+C},"></div>
+
+<p>where (L,H&gt;0) are endpoint gains and (k\ge0) is the radial knee. For
+Muted/Vivid gains (g_m,g_v) in stops and crossover (p\in(0,1)),</p>
+<div class="grade-equation" data-tex="L=2^{g_m},&#92;qquad H=2^{g_v},&#92;qquad
+k=B_C&#92;frac{p}{1-p}&#92;sqrt{&#92;frac{H}{L}},&#92;qquad
+C_1=R(C;L,H,k)."></div>
+
+<p>This one curve combines the two chroma controls. The neutral axis remains
+neutral. At small nonzero chroma the gain tends toward the Muted endpoint.</p>
+<p>Shadow and Highlight Chroma apply a second radial map. Define</p>
+<div class="grade-equation" data-tex="u=&#92;min&#92;!&#92;left(1,&#92;left&#92;lvert&#92;frac{&#92;lvert J_A&#92;rvert}{J_c}-1&#92;right&#92;rvert&#92;right),
+&#92;qquad s(u)=u^2(3-2u),"></div>
+
+<p>where (J_c) is the Tone Crossover. The amount (d) is the Shadow setting
+below the crossover and the Highlight setting above it, multiplied by
+(s(u)). Then</p>
+<div class="grade-equation" data-tex="C_2=R&#92;!&#92;left(C_1;1,2^d,&#92;frac{B_C}{9}&#92;right),&#92;qquad
+(a_2,b_2)=&#92;frac{C_2}{C}(a,b),"></div>
+
+<p>with the zero-chroma case defined as ((a_2,b_2)=(0,0)). This fade reaches
+unity at the crossover and approaches the selected Shadow or Highlight amount
+away from it. Both chroma maps use the original (J_A).</p>
+<p>For source levels (x_i) and target levels (y_i), the Tone curve uses
+normalized, strictly increasing knots. Its slope and residual rises are</p>
+<div class="grade-equation" data-tex="m=&#92;min_i&#92;frac{y_{i+1}-y_i}{x_{i+1}-x_i},&#92;qquad
+r_i=y_{i+1}-y_i-m(x_{i+1}-x_i)&#92;ge0."></div>
+
+<p>With Fit (f\in[-2,2]), set (w=0.05,2^{-f}). For each adjacent knot
+pair, define the integrated sigmoid window</p>
+<div class="grade-equation" data-tex="K_i(t)=&#92;int_0^t&#92;left[
+&#92;sigma&#92;!&#92;left(&#92;frac{v-x_i}{w}&#92;right)-
+&#92;sigma&#92;!&#92;left(&#92;frac{v-x_{i+1}}{w}&#92;right)&#92;right]dv,
+&#92;qquad
+F(t)=mt+&#92;sum_i r_i&#92;frac{K_i(t)}{K_i(1)}."></div>
+
+<p>The nonnegative residuals and positive (m) make (F) strictly increasing.
+Input Black compression first maps (z\ge0) to</p>
+<div class="grade-equation" data-tex="B_b(z)=z&#92;frac{z+b}{z+2b},"></div>
+
+<p>where (b) is the black parameter in normalized J, with identity when
+(b=0). The curve acts on the compressed H–K magnitude. If the requested
+output magnitude is (M_2), one positive ray gain gives</p>
+<div class="grade-equation" data-tex="g=&#92;frac{2M_2^2}
+{&#92;operatorname{hypot}(66C,2J_A M_2)+66C},&#92;qquad
+(J_{A,2},a_3,b_3)=g(J_A,a_2,b_2)."></div>
+
+<p>The same positive gain scales (C) and |(J_A)|, preserving
+modCAM16 saturation when (J_A\ne0). The zero denominator uses the black
+limit. Tone landmarks and effective peak selection are described in
+<a href="../theory/tone.html">Saturation-preserving Tone</a>.</p>
+<h3 id="inverse-of-the-integrated-map"><a class="header" href="#inverse-of-the-integrated-map">Inverse of the integrated map</a></h3>
+<p>For fixed (J_A), solving (y=R(C;L,H,k)) gives</p>
+<div class="grade-equation" data-tex="HC^2+(Lk-y)C-yk=0."></div>
+
+<p>When (L,H&gt;0), its radial derivative is positive for (C\ge0). It has one
+nonnegative solution, including the (k=0) limit (C=y/H). The implementation
+uses a scaled, cancellation-resistant quadratic evaluation. The inverse undoes
+the Shadow/Highlight map, then the Muted/Vivid map, both at the preserved
+incoming (J_A).</p>
+<p>Black compression is strictly increasing on (z\ge0), and the Tone curve
+has positive slope everywhere. Its inverse therefore has one nonnegative
+solution. The implementation brackets and bisects this scalar root, then
+recovers the input ray scale. Thus the integrated stage has a unique
+real-valued inverse even though its Tone calculation uses a numerical solve.
+The exact-real result is proved in
+<code>libraries/perceptual-grade-reference/proofs/PerceptualGrade/UnifiedChroma.lean</code>.
+The proof covers this integrated map and ends at its handoff to Color/Warp.</p>
+<h2 id="color-warp-and-hk-repair"><a class="header" href="#color-warp-and-hk-repair">Color, Warp, and H–K repair</a></h2>
+<p>The separate Tone/J/C configuration applies its J/C controls after Tone.
+Four tone-dependent coefficient rows weight low- and high-chroma drivers and
+the signed opponent axes. With (C=\operatorname{hypot}(a,b)) and
+(R=(35/75)\lvert J_A\rvert), define</p>
+<div class="grade-equation" data-tex="V=&#92;frac{C^2}{C^2+4},&#92;qquad
+d_{&#92;mathrm{low}}=V&#92;frac{R^2}{C^2+R^2},&#92;qquad
+d_{&#92;mathrm{high}}=V&#92;frac{C^2}{C^2+R^2},"></div>
+
+<div class="grade-equation" data-tex="d_a=&#92;frac{a}{&#92;sqrt{C^2+4}},&#92;qquad
+d_b=&#92;frac{b}{&#92;sqrt{C^2+4}}."></div>
+
+<p>The low/high weights sum to the neutral-visibility factor (V). At an exact
+neutral every driver is zero. The weighted lightness coefficients add to
+(H), and the weighted chroma coefficients plus Global Gain set one positive
+gain on ((a,b)). The four controls overlap smoothly through their coefficient
+curves. These separate J/C controls cannot be combined with nondefault
+integrated Tone/Chroma settings in the reference <code>Model</code>.</p>
+<p>The Warp web has four tonal rows and six Rec.709 hue handles. It maps hue by a
+periodic increasing curve and maps chroma by monotone radial fields with a
+neutral toe. Selective Adaptance then applies tone-dependent cone gains toward
+the authored neutral destinations. The <a href="../theory/color.html">Color chapter</a>
+specifies the web interpolation, radial law, and response-gain equations.</p>
+<p>The reference order after the selected Tone/J/C path is</p>
+<div class="grade-equation" data-tex="&#92;text{Warp hue/chroma}
+&#92;;&#92;to&#92;;&#92;text{Adaptance}
+&#92;;&#92;to&#92;;&#92;text{H--K repair}
+&#92;;&#92;to&#92;;&#92;text{common positive Scale}."></div>
+
+<p>H–K repair uses the frozen post-Tone reference energy. For a nonnegative
+requested (H), it shares correction between a bounded lightness lift and
+chroma reduction while preserving hue. The final Scale multiplies
+((J_A,a,b)) by (\lambda&gt;0) and (E) by (\lambda^2). Repair is not
+repeated during RGB decoding. Negative (H) follows the documented signed
+bypass. See <a href="../theory/hk-guard.html">Bounded H–K guard</a> for its full formula,
+branch conditions, and cube-export rules.</p>
+<h2 id="product-boundaries"><a class="header" href="#product-boundaries">Product boundaries</a></h2>
+<h3 id="reference-and-blender"><a class="header" href="#reference-and-blender">Reference and Blender</a></h3>
+<p>The reference’s full RGB entry applies the AP1 input repair required by its
+Blender-compatible boundary. Its exported RGB path decodes the carried
+appearance state and, when requested, applies the actual-decoder cube guard in
+([0,1024]^3). That projection is lossy. Appearance-state Stack handoffs
+carry repaired state directly and avoid an intermediate RGB export.</p>
+<p>The Blender extension evaluates the same Tone/Chroma and Warp ordering in its prepared
+Grade kernel. A Stack composes entries in fixed AP1-D65 coordinates and
+samples the whole sequence once. Forward and inverse entries can hand off
+appearance state without decoding it between entries. Only final export uses
+the AP1 boundary. The <a href="../../../manual/en/guide/inverse-stack.html">Stack guide</a> describes its
+LUT lifecycle and user-visible approximation report.</p>
+<h3 id="resolve-dctl"><a class="header" href="#resolve-dctl">Resolve DCTL</a></h3>
+<p>Resolve uses six serial DCTLs. Linear adjusts scene-linear XYZ D65. XYZ Input
+converts to signed cone responses. Cone Tone applies the Tone curve, Cone
+Color J/C applies its J/C controls, Cone Warp applies hue/chroma, Adaptance,
+and Scale, and XYZ Output performs H–K repair before decoding to XYZ D65.
+Resolve does not apply the Blender AP1 input repair or AP1 cube boundary.
+Signed and above-range XYZ values are retained by the cone chain.</p>
+<p>Resolve’s Warp node places Scale before the final H–K repair in XYZ Output.
+The reference and Blender extension repair before their final positive Scale. This
+ordering difference is part of the product contract. It means a Color-node
+inverse must be evaluated within the matching Resolve chain, not substituted
+for the reference or Blender inverse.</p>
+<h2 id="inverse-contracts"><a class="header" href="#inverse-contracts">Inverse contracts</a></h2>
+<h3 id="reference-full-grade-inverse"><a class="header" href="#reference-full-grade-inverse">Reference full-grade inverse</a></h3>
+<p><code>Model.inverse_xyz</code> searches for candidates to the complete exported forward
+map. It works in asinh canonical RGB coordinates, uses a fixed multistart set,
+and applies damped least-squares updates with a 128-iteration cap. Every result
+is evaluated again through the complete forward path. A row is reported as
+<code>root</code> only when its scaled maximum residual is at most <span data-tex="2&#92;times10^{-10}"></span>.
+Otherwise it reports the best candidate as <code>approximate</code>; nonfinite rows are
+<code>invalid</code>.</p>
+<p>Among the roots found, the solver chooses the one nearest its linear prior.
+The seed set is finite, so it does not enumerate every possible preimage or
+prove that a closer root was not missed. The separate reference Stack oracle
+searches inside the nonnegative AP1 cube and also reports residuals rather than
+claiming uniqueness.</p>
+<h3 id="blender-stack-inverse"><a class="header" href="#blender-stack-inverse">Blender Stack inverse</a></h3>
+<p>The Stack inverse reverses Tone/Chroma analytically where possible. It uses
+the quadratic radial inverses and a bounded bisection for the Tone curve.
+Warp inversion then uses a bounded damped solve over its three appearance
+coordinates. Candidate states are checked against the complete forward Grade
+and the requested appearance or RGB target. A Stack LUT may therefore contain
+approximate inverse vertices. The product reports their count and worst
+residual instead of treating an approximation as an exact root.</p>
+<p>The integrated Tone/Chroma uniqueness proof does not extend through Warp,
+Adaptance, H–K repair, or AP1 cube projection. Those operations and the export
+boundary are part of the full Stack residual. A full Grade Stack inverse is
+not claimed globally unique.</p>
+<h3 id="resolve-dctl-direction"><a class="header" href="#resolve-dctl-direction">Resolve DCTL Direction</a></h3>
+<p>Color J/C and Warp can be placed in inverse Direction. Their local inverse
+branches reverse their corresponding forward operations. Some components use
+bounded iteration, including Tone and Warp inversions in the Resolve product
+DCTLs.
+The six-node chain does not provide one inverse for Linear through XYZ Output,
+and the final H–K repair has no paired inverse node. For two Color operations,
+reverse their serial order when applying their inverses.</p>
+<p>The distinction is between a unique inverse for the integrated 2–3A map on
+signed appearance triples and a full product inverse. Only the former has the
+exact-real uniqueness theorem. A measured residual establishes reproduction
+for a particular candidate; it does not establish global uniqueness.</p>
+
+                    <footer class="book-footer">Perceptual Grade Technical Report <a href="../reference/credits.html">Credits</a> <a href="../reference/license.html">License</a> <a href="../../../index.html">All books</a></footer></main>
+
+                    
+                </div>
+            </div>
+
+            
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/math-96cc483f.js"></script>
+        <script src="../theme/reader-7b4ff642.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
